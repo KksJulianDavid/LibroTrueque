@@ -1,0 +1,50 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="LibroTrueque.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibroTrueque - Intercambio de libros escolares</title>
+    <link href="~/Content/estilos.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="formPrincipal" runat="server">
+        <header class="navbar">
+            <div class="navbar-contenedor">
+                <a class="marca" href="<%= ResolveUrl("~/Default.aspx") %>">📚 LibroTrueque</a>
+
+                <button type="button" class="btn-menu" onclick="document.getElementById('menuNav').classList.toggle('abierto');">
+                    ☰ Menú
+                </button>
+
+                <nav id="menuNav" class="nav-enlaces">
+                    <a href="<%= ResolveUrl("~/Default.aspx") %>">Inicio</a>
+                    <a href="<%= ResolveUrl("~/Catalogo.aspx") %>">Catálogo</a>
+
+                    <asp:PlaceHolder ID="phMenuLogueado" runat="server" Visible="false">
+                        <a href="<%= ResolveUrl("~/MisLibros.aspx") %>">Mis Libros</a>
+                        <a href="<%= ResolveUrl("~/LibrosNecesitados.aspx") %>">Libros que Necesito</a>
+                        <a href="<%= ResolveUrl("~/MisIntercambios.aspx") %>">Mis Intercambios</a>
+                        <span class="usuario-saludo">Hola, <asp:Literal ID="litNombreUsuario" runat="server" /></span>
+                        <a href="<%= ResolveUrl("~/Logout.aspx") %>">Cerrar sesión</a>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder ID="phMenuInvitado" runat="server" Visible="true">
+                        <a href="<%= ResolveUrl("~/Login.aspx") %>">Iniciar sesión</a>
+                        <a href="<%= ResolveUrl("~/Registro.aspx") %>">Registrarse</a>
+                    </asp:PlaceHolder>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenedor">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="footer">
+            LibroTrueque &middot; Intercambio de libros escolares entre padres &middot; ISW-311
+        </footer>
+    </form>
+</body>
+</html>
