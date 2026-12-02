@@ -1,4 +1,4 @@
-# LibroTrueque 📚
+# LibroTrueque 
 
 Proyecto Final — **ISW-311 Tecnologías de Internet I (Grupo 050)**  
 Aplicación web en **ASP.NET Web Forms (C# / .NET Framework 4.8)** y **SQL Server (ADO.NET)** para que padres puedan publicar libros escolares disponibles, registrar los que necesitan y proponer intercambios entre sí.
